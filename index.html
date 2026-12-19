@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- <link rel="icon" type="image/png" href="image/logo/logo pinak.png"> -->
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="ldg">
@@ -126,20 +127,156 @@ const cd=document.getElementById('cd');
 addEventListener('pointermove',e=>{cd.style.left=e.clientX+'px';cd.style.top=e.clientY+'px'});
 document.querySelectorAll('a,button,.pc,.gi').forEach(el=>{el.addEventListener('pointerenter',()=>cd.classList.add('h'));el.addEventListener('pointerleave',()=>cd.classList.remove('h'))});
 })();
+
+
+
 // three.js: hollow PP sheet cross-section
-try{
-const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,13);
-S.add(new THREE.AmbientLight(0x9fd8ff,.7));const L=new THREE.PointLight(0x3db4ff,2.2,60);L.position.set(5,6,8);S.add(L);
-const L2=new THREE.PointLight(0xffffff,1,60);L2.position.set(-8,-4,6);S.add(L2);
-const G=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x3db4ff,transparent:true,opacity:.34,roughness:.2,metalness:.2,side:THREE.DoubleSide});
-const ed=new THREE.LineBasicMaterial({color:0x9fe0ff,transparent:true,opacity:.7});
-function add(g,x,y,z){const me=new THREE.Mesh(g,m);me.position.set(x,y,z);G.add(me);const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),ed);l.position.copy(me.position);G.add(l)}
-const W=7,D=5,n=15;
-add(new THREE.BoxGeometry(W,.12,D),0,.6,0);add(new THREE.BoxGeometry(W,.12,D),0,-.6,0);
-for(let i=0;i<=n;i++)add(new THREE.BoxGeometry(.06,1.2,D),-W/2+i*W/n,0,0);
-G.rotation.set(.5,-.7,.15);G.position.x=window.innerWidth>900?3.3:0;S.add(G);
+try {
+    const cv = document.getElementById('gl');
+
+    const R = new THREE.WebGLRenderer({
+        canvas: cv,
+        antialias: true,
+        alpha: true
+    });
+
+    R.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const S = new THREE.Scene();
+
+    const C = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    C.position.set(0, 0, 13);
+
+    // Lighting
+    S.add(new THREE.AmbientLight(0x9fd8ff, 0.7));
+
+    const L = new THREE.PointLight(0x3db4ff, 2.2, 60);
+    L.position.set(5, 6, 8);
+    S.add(L);
+
+    const L2 = new THREE.PointLight(0xffffff, 1, 60);
+    L2.position.set(-8, -4, 6);
+    S.add(L2);
+
+    // Group
+    const G = new THREE.Group();
+
+    // Material for bottom surface and internal ribs
+    const m = new THREE.MeshStandardMaterial({
+        color: 0x3db4ff,
+        transparent: true,
+        opacity: 0.34,
+        roughness: 0.2,
+        metalness: 0.2,
+        side: THREE.DoubleSide
+    });
+
+    // Material for top surface: reduced transparency
+    const topMaterial = new THREE.MeshStandardMaterial({
+        color: 0x3db4ff,
+        transparent: true,
+        opacity: 0.75,
+        roughness: 0.3,
+        metalness: 0.1,
+        side: THREE.DoubleSide
+    });
+
+    // Edge material
+    const ed = new THREE.LineBasicMaterial({
+        color: 0x9fe0ff,
+        transparent: true,
+        opacity: 0.7
+    });
+
+    // Add standard sheet or rib
+    function add(g, x, y, z) {
+        const mesh = new THREE.Mesh(g, m);
+        mesh.position.set(x, y, z);
+        G.add(mesh);
+
+        const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(g),
+            ed
+        );
+
+        edges.position.copy(mesh.position);
+        G.add(edges);
+    }
+
+    // Add top sheet with separate material
+    function addTop(g, x, y, z) {
+        const mesh = new THREE.Mesh(g, topMaterial);
+        mesh.position.set(x, y, z);
+        G.add(mesh);
+
+        const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(g),
+            ed
+        );
+
+        edges.position.copy(mesh.position);
+        G.add(edges);
+    }
+
+    // PP sheet dimensions
+    const W = 7;
+    const D = 5;
+    const n = 15;
+
+    // Top sheet — less transparent
+    addTop(
+        new THREE.BoxGeometry(W, 0.10, D),
+        0, 0.4, 0
+    );
+
+    // Bottom sheet — original transparency
+    add(
+        new THREE.BoxGeometry(W, 0.10, D),
+        0, -0.4, 0
+    );
+
+    // Internal hollow ribs
+    for (let i = 0; i <= n; i++) {
+        add(
+            new THREE.BoxGeometry(0.08, 0.8, D),
+            -W / 2 + i * W / n,
+            0,
+            0
+        );
+    }
+
+    // Model positioning
+    G.rotation.set(0.5, -0.7, 0.15);
+    G.position.x = window.innerWidth > 900 ? 3.3 : 0;
+
+    S.add(G);
+
+    // Responsive rendering
+    function resize() {
+        const width = cv.clientWidth;
+        const height = cv.clientHeight;
+
+        if (!width || !height) return;
+
+        R.setSize(width, height, false);
+
+        C.aspect = width / height;
+        C.updateProjectionMatrix();
+    }
+
+    // Render loop
+    function animate() {
+        requestAnimationFrame(animate);
+        R.render(S, C);
+    }
+
+    window.addEventListener('resize', resize);
+
+    resize();
+    animate();
+
+
+
 // particles
 const pg=new THREE.BufferGeometry(),N=260,p=new Float32Array(N*3);for(let i=0;i<N*3;i++)p[i]=(Math.random()-.5)*26;
 pg.setAttribute('position',new THREE.BufferAttribute(p,3));
