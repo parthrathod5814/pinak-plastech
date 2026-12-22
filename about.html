@@ -6,6 +6,7 @@
 <title>About Us | Pinak Plastech</title>
 <meta name="description" content="PINAK PLASTECH is an in-house manufacturer of PP hollow sheets and plastic packaging solutions from Morbi, Gujarat, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/png" href="image/logo/favicon.png" hreflang="en">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -122,13 +123,53 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 24p
 section{padding:70px 0}.band{padding:32px 24px}}
 @media(max-width:560px){.grid,.steps,.fg,.ctl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+/* ===== Logo that follows the theme ===== */
+.logo-link {
+  display: block;
+}
+
+.logo-img {
+  display: block;
+  height: 35px;          /* change to resize the logo */
+  width: auto;
+}
+
+/* Dark mode is the default: show the dark-mode logo, hide the other */
+.logo-on-light {
+  display: none;
+}
+
+/* Device is in light mode */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .logo-on-dark  { display: none; }
+  :root:not([data-theme="dark"]) .logo-on-light { display: block; }
+}
+
+/* Manual override, for a future theme toggle button */
+:root[data-theme="light"] .logo-on-dark  { display: none; }
+:root[data-theme="light"] .logo-on-light { display: block; }
+:root[data-theme="dark"]  .logo-on-dark  { display: block; }
+:root[data-theme="dark"]  .logo-on-light { display: none; }
+
+/* Larger logo on the loading screen, smaller on small phones */
+#ld .logo-img { height: 70px; }
+
+@media (max-width: 380px) {
+  .logo-img { height: 25px; }
+}
 </style>
 </head>
 <body class="ldg">
 <div id="ld"><div class="logo">PINAK<small>PLASTECH</small></div><div class="bar"><i id="lb"></i></div></div>
 <div id="cd"></div>
 <nav><div class="wrap nav">
-<a href="index.html" class="logo" aria-label="Pinak Plastech home">PINAK<small>PLASTECH</small></a>
+  <a href="index.html" class="logo-link" aria-label="Pinak Plastech home">
+    <img class="logo-img logo-on-light" src="image/logo/dark.png" alt="" aria-hidden="true">
+  <img class="logo-img logo-on-dark"  src="image/logo/light.png"  alt="Pinak Plastech">
+</a>
+
 <button class="burger" id="bg" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <div class="links" id="lk"><a href="index.html">Home</a><a class="cur" href="about.html">About</a><a href="product.html">Products</a><a href="contact.html">Contact</a><a class="btn p" href="contact.html#requirement">Send requirement</a></div>
 </div></nav>
@@ -223,7 +264,14 @@ section{padding:70px 0}.band{padding:32px 24px}}
 
 <footer><div class="wrap">
 <div class="fg">
-<div><a href="#home" class="logo">PINAK<small>PLASTECH</small></a><p>Manufacturer of PP hollow sheets and plastic packaging solutions. Morbi, Gujarat, India.</p></div>
+<div>
+  
+<a href="index.html" class="logo-link" aria-label="Pinak Plastech home">
+    <img class="logo-img logo-on-light" src="image/logo/dark.png" alt="" aria-hidden="true">
+  <img class="logo-img logo-on-dark"  src="image/logo/light.png"  alt="Pinak Plastech">
+</a>
+  
+  <p>Manufacturer of PP hollow sheets and plastic packaging solutions. Morbi, Gujarat, India.</p></div>
 <div><h4>Products</h4><a href="product.html#pp-hollow-sheets">PP Hollow Sheets</a><a href="product.html#pp-boxes">PP Boxes</a><a href="product.html#beverage-industry">Beverage Industry</a><a href="product.html#Floors-protection">Floors Protection</a><a href="product.html#cable-reel-wraps">Cable Reel Wraps</a></div>
 <div><h4>Company</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="index.html#why">Why Pinak</a><a href="product.html">Products</a></div>
 <div><h4>Get in touch</h4><a href="contact.html">Contact page</a><a class="btn p" href="contact.html#requirement">Send requirement</a></div>

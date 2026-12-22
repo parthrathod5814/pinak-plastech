@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Products | Pinak Plastech</title>
+  <link rel="icon" type="image/png" href="image/logo/favicon.png" hreflang="en">
   <meta name="description" content="PP hollow sheets, PP boxes, beverage industry sheets, Floor protection and cable reel wraps from Pinak Plastech.">
 
   <!-- Fonts -->
@@ -1365,7 +1366,40 @@ video {
   }
 }
 
+/* ===== Logo that follows the theme ===== */
+.logo-link {
+  display: block;
+}
 
+.logo-img {
+  display: block;
+  height: 35px;          /* change to resize the logo */
+  width: auto;
+}
+
+/* Dark mode is the default: show the dark-mode logo, hide the other */
+.logo-on-light {
+  display: none;
+}
+
+/* Device is in light mode */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .logo-on-dark  { display: none; }
+  :root:not([data-theme="dark"]) .logo-on-light { display: block; }
+}
+
+/* Manual override, for a future theme toggle button */
+:root[data-theme="light"] .logo-on-dark  { display: none; }
+:root[data-theme="light"] .logo-on-light { display: block; }
+:root[data-theme="dark"]  .logo-on-dark  { display: block; }
+:root[data-theme="dark"]  .logo-on-light { display: none; }
+
+/* Larger logo on the loading screen, smaller on small phones */
+#ld .logo-img { height: 70px; }
+
+@media (max-width: 380px) {
+  .logo-img { height: 25px; }
+}
 
 
 
@@ -1386,7 +1420,10 @@ video {
   <!-- ==================== NAVIGATION ==================== -->
   <nav>
     <div class="wrap nav">
-      <a href="index.html" class="logo" aria-label="Pinak Plastech home">PINAK<small>PLASTECH</small></a>
+ <a href="index.html" class="logo-link" aria-label="Pinak Plastech home">
+    <img class="logo-img logo-on-light" src="image/logo/dark.png" alt="" aria-hidden="true">
+  <img class="logo-img logo-on-dark"  src="image/logo/light.png"  alt="Pinak Plastech">
+</a>
 
       <button class="burger" id="bg" aria-label="Menu">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -2186,7 +2223,10 @@ video {
     <div class="wrap">
       <div class="fg">
         <div>
-          <a href="index.html" class="logo">PINAK<small>PLASTECH</small></a>
+          <a href="index.html" class="logo-link" aria-label="Pinak Plastech home">
+    <img class="logo-img logo-on-light" src="image/logo/dark.png" alt="" aria-hidden="true">
+  <img class="logo-img logo-on-dark"  src="image/logo/light.png"  alt="Pinak Plastech">
+</a>
           <p>Manufacturer of PP hollow sheets and plastic packaging solutions. Morbi, Gujarat, India.</p>
         </div>
         <div>

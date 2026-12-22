@@ -173,7 +173,41 @@ section{padding:80px 0}.r2{grid-template-columns:1fr}}
 
 
 
- /* About Us Page */
+/* ===== Logo that follows the theme ===== */
+.logo-link {
+  display: block;
+}
+
+.logo-img {
+  display: block;
+  height: 35px;          /* change to resize the logo */
+  width: auto;
+}
+
+/* Dark mode is the default: show the dark-mode logo, hide the other */
+.logo-on-light {
+  display: none;
+}
+
+/* Device is in light mode */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .logo-on-dark  { display: none; }
+  :root:not([data-theme="dark"]) .logo-on-light { display: block; }
+}
+
+/* Manual override, for a future theme toggle button */
+:root[data-theme="light"] .logo-on-dark  { display: none; }
+:root[data-theme="light"] .logo-on-light { display: block; }
+:root[data-theme="dark"]  .logo-on-dark  { display: block; }
+:root[data-theme="dark"]  .logo-on-light { display: none; }
+
+/* Larger logo on the loading screen, smaller on small phones */
+#ld .logo-img { height: 70px; }
+
+@media (max-width: 380px) {
+  .logo-img { height: 25px; }
+}
+
 
 
 
